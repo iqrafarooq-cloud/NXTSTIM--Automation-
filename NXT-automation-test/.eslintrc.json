@@ -1,0 +1,40 @@
+{
+  "env": {
+    "node": true,
+    "es2021": true,
+    "mocha": true
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "plugins": ["@typescript-eslint"],
+  "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
+  "rules": {
+    // `npm run lint` reported 677 problems / 440 errors across the repo before these three
+    // entries existed, and 435 of those errors were this repo's OWN mandated idioms tripping
+    // stock rules. A lint run that is permanently red is a lint run nobody reads, so the rules
+    // are tuned to the conventions rather than the 435 call sites being rewritten to suit the
+    // rules - which would have contradicted CLAUDE.md's RULE ZERO outright.
+
+    // 263 errors. Every page object bounds a best-effort wait with `.catch(() => {})` - the
+    // documented way this repo says "this element may legitimately not appear, carry on"
+    // (see the waitFor/catch pairs throughout pages/*.ts). Empty METHODS and function
+    // declarations are still reported; only the arrow form is allowed.
+    "@typescript-eslint/no-empty-function": ["error", { "allow": ["arrowFunctions"] }],
+
+    // 172 errors. playwright-bdd's step signature is `async ({}, param) => ...` when a step
+    // takes a Cucumber-Expression parameter but no fixture - the empty destructuring pattern is
+    // required by the framework, not an oversight.
+    "no-empty-pattern": "off",
+
+    // 154 warnings. CLAUDE.md's Steps conventions require an unused captured parameter to still
+    // be ACCEPTED and prefixed with `_` (bddgen errors if the parameter count does not match the
+    // pattern's placeholder count), so `_`-prefixed names are intentional, not dead code.
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_", "caughtErrorsIgnorePattern": "^_" }
+    ]
+  }
+}

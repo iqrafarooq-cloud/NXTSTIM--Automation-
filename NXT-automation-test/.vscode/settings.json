@@ -1,0 +1,9 @@
+{
+  // Mirrors the `features` and `steps` globs in configs/playwright.config.ts's defineBddConfig().
+  // Without this the Cucumber extension falls back to its own defaults, finds no step
+  // definitions, and marks EVERY step in EVERY .feature file as "Undefined step" in the editor -
+  // a repo-wide false positive, since `npx bddgen --config configs/playwright.config.ts` resolves
+  // them all and exits 0. Keep these two lists in step with defineBddConfig() if it changes.
+  "cucumber.features": ["features/**/*.feature"],
+  "cucumber.glue": ["steps/**/*.ts", "fixtures/**/*.ts"]
+}

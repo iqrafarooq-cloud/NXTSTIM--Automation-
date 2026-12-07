@@ -1,0 +1,66 @@
+node_modules/
+dist/
+# Playwright HTML report output. ANCHORED, and this matters: an unanchored `reports/` matches
+# a directory of that name at ANY depth, which silently swallowed features/Parallel/Reports/ -
+# a real feature-area folder that CLAUDE.md lists as legitimate. Work written there was
+# untracked and would have been lost on the next clone. Keep the leading slash.
+/reports/
+/configs/reports/
+.env
+*.log
+test-data/
+testData/
+scripts/
+.features-gen/
+.features-gen-scoped-temp/
+test-results/
+tmp-probe/
+tmp/
+evidence/
+tools/
+# Generated coverage output (HTML + CSVs mapping scenarios to the Testiny sheet).
+# Regenerated on demand and ~1MB a time, so it is a build artefact, not a suite input.
+testcase-coverage/
+# Per-area run dumps pasted in for triage - scratch working files, not suite inputs.
+FailedTestCasesErrorLogs.txt
+TestCasesAssertions.txt
+# Snapshots/screenshots written by the integrated-browser MCP during ad-hoc DOM recon.
+.playwright-mcp/
+# Saved login sessions (cookies/tokens) written by auth/sessionStore.ts - never commit.
+auth/*.session.json
+# writeSessionFile's atomic-write scratch files - a crashed process can leave one
+# behind, and it holds the same live tokens the session file does.
+auth/*.tmp
+# TOTP secrets + backup recovery codes written by utils/mfaSecretStore.ts - real
+# authentication material for the MFA test account. Never commit.
+auth/*.mfa.json
+# Durable MFA pool-slot credentials written by utils/mfaPoolAccounts.ts - each
+# holds a WORKING PASSWORD for a real account on the shared tenant. Never commit.
+# Deleting one is the supported way to replace a locked-out slot: the next run
+# provisions a fresh account and records it here.
+auth/*.account.json
+
+# Root-level working notes / reference material - local only, not part of the suite.
+/AdditionalCasesWorkoutPlan.md
+/Attached Element Context from Integrated.txt
+/AUTH-REWORK-STATUS.md
+/FAILING-SCENARIOS.md
+/Invoice.feature
+/InvoiceModuleDetail.txt
+/MONITORING-CARE-CODE-PLAN.md
+/RBAC-PERMISSION-TOGGLE-PLAN.md
+/RBAC-verification.feature
+/ScenariosThatNeedsToBeImplemented.txt
+# Rendered RBAC overview - generated locally from the plan doc above, and the plan
+# doc itself is already local-only, so the rendering does not belong in git either.
+/RBAC-Architecture-Overview.html
+/RBAC-Architecture-Overview.pdf
+
+test-results/.last-run.json
+package-lock.json
+test-results/.last-run.json
+
+# Archive of every local-only file, produced by tools/local-files-archive.ts. Carries .env
+# and live auth session tokens - must never be committed.
+/local-files.zip
+auth/*.login.lock
